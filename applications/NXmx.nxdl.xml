@@ -53,6 +53,12 @@
             <symbol name="m">
                 <doc>Number of channels in the incident beam spectrum, if known</doc>
             </symbol>
+            <symbol name="n_points">
+                <doc>Number of points in a dose trajectory series in ``sample/dose``</doc>
+            </symbol>
+            <symbol name="n_resolutions">
+                <doc>Number of resolution shells for ``sample/dose/relative_diffraction_efficiency``</doc>
+            </symbol>
             <symbol name="groupIndex">
                 <doc>
                     An array of the hierarchical levels of the parents of detector
@@ -226,6 +232,74 @@
                 </group>
 
                 <field name="temperature" units="NX_TEMPERATURE" type="NX_NUMBER" minOccurs="0" />
+
+                <group name="dose" type="NXdose" minOccurs="0">
+                    <doc>
+                        Absorbed radiation dose, diffraction-weighted dose (DWD),
+                        and radiation damage modeling on the sample.
+
+                        The general dose quantities are those of :ref:`NXdose`. The
+                        fields below are specific to macromolecular crystallography.
+                        A series in this group is normally indexed by the goniometer
+                        ``angle`` of :ref:`NXdose`.
+                    </doc>
+
+                    <field name="dose_threshold" type="NX_FLOAT" units="NX_ANY" minOccurs="0">
+                        <doc>
+                            The dose at which radiation damage becomes significant
+                            (typically in MGy), as defined in :ref:`NXdose`.
+
+                            For cryo-cooled macromolecular crystals a widely used upper
+                            limit is the Garman limit of 30 MGy, which reduces the diffracted
+                            intensity to about 70% of its initial value; the dose measured
+                            to halve it was 43 MGy. Some crystals decay faster, and
+                            high-resolution data sooner. The Henderson limit of 20 MGy given
+                            in :ref:`NXdose` was a prediction; the values above were measured
+                            on cryo-cooled crystals.
+
+                            Not to be confused with the "Dose Threshold" column of
+                            RADDOSE-3D's summary output, which is the dose at the boundary
+                            of the region absorbing 95% of the energy and is typically well
+                            below any damage limit; see :ref:`NXdose`.
+                        </doc>
+                    </field>
+
+                    <field name="diffraction_weighted_dose" type="NX_FLOAT" units="NX_ANY" minOccurs="0">
+                        <doc>
+                            Diffraction-weighted dose (DWD) for the whole wedge (typically in Gy or MGy).
+                            Weights local absorbed dose by where diffraction actually originates.
+                        </doc>
+                    </field>
+
+                    <field name="diffraction_weighted_dose_series" type="NX_FLOAT" units="NX_ANY" minOccurs="0">
+                        <doc>Accumulated diffraction-weighted dose trajectory per image or rotation step.</doc>
+                        <dimensions rank="1">
+                            <dim index="1" value="n_points"/>
+                        </dimensions>
+                    </field>
+
+                    <field name="relative_diffraction_efficiency" type="NX_FLOAT" units="NX_UNITLESS" minOccurs="0">
+                        <doc>
+                            Predicted survival fraction of diffraction intensity (0.0 to 1.0) as a function
+                            of trajectory point and resolution shell.
+                        </doc>
+                        <dimensions rank="2">
+                            <dim index="1" value="n_points"/>
+                            <dim index="2" value="n_resolutions"/>
+                        </dimensions>
+                    </field>
+
+                    <field name="resolution" type="NX_FLOAT" units="NX_LENGTH" minOccurs="0">
+                        <doc>
+                            Resolution shells corresponding to the columns of
+                            ``relative_diffraction_efficiency``, given as d-spacing
+                            (e.g. [1.0, 2.0, 3.0, 4.0] Angstroms).
+                        </doc>
+                        <dimensions rank="1">
+                            <dim index="1" value="n_resolutions"/>
+                        </dimensions>
+                    </field>
+                </group>
 
             </group>
 
