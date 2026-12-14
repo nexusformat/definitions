@@ -80,6 +80,35 @@ Beer-Lambert law <span class="math notranslate nohighlight">\(\mu(E)\,t = -\ln(I
 </dd>
 </dl>
 </section>
+<section id="migrating-from-the-legacy-nxxas-definition">
+<span id="cc-xas-migration"></span><h2>Migrating from the legacy NXxas definition<a class="headerlink" href="#migrating-from-the-legacy-nxxas-definition" title="Link to this heading">¶</a></h2>
+<p>The previous <a class="reference internal" href="NXxas.html#nxxas"><span class="std std-ref">NXxas</span></a> definition described raw detector signals. The revised definition
+requires an absorption spectrum. You can keep the original measurements in the file, but
+you may need additional metadata and processing to produce a valid entry.</p>
+<ol class="arabic simple">
+<li><p>Choose the definition that matches the acquisition mode. If <code class="docutils literal notranslate"><span class="pre">NXdata/mode</span></code> was
+<code class="docutils literal notranslate"><span class="pre">Transmission</span></code>, set <code class="docutils literal notranslate"><span class="pre">NXentry/definition</span></code> to <code class="docutils literal notranslate"><span class="pre">NXxas_trans</span></code>. Use <code class="docutils literal notranslate"><span class="pre">NXxas</span></code> when
+no technique-specific definition applies.</p></li>
+<li><p>Keep the sample name in <code class="docutils literal notranslate"><span class="pre">NXsample/name</span></code>. Add <code class="docutils literal notranslate"><span class="pre">element/symbol</span></code> and <code class="docutils literal notranslate"><span class="pre">edge/name</span></code>
+directly under the entry to identify the absorbing element and edge.</p></li>
+<li><p>Store the energy axis at <code class="docutils literal notranslate"><span class="pre">NXentry/energy</span></code> and specify the units. If
+<code class="docutils literal notranslate"><span class="pre">NXinstrument/monochromator/energy</span></code> already contains this axis, you can link to
+that dataset without copying it.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">NXinstrument/i0/data</span></code> for the incident beam previously recorded in
+<code class="docutils literal notranslate"><span class="pre">NXinstrument/incoming_beam/data</span></code>. Check which signal was recorded in
+<code class="docutils literal notranslate"><span class="pre">NXinstrument/absorbed_beam/data</span></code>. For a transmitted beam, use
+<code class="docutils literal notranslate"><span class="pre">NXinstrument/itrans/data</span></code>. You can retain <code class="docutils literal notranslate"><span class="pre">NXmonitor</span></code> for counting information.</p></li>
+<li><p>Store the absorption spectrum at <code class="docutils literal notranslate"><span class="pre">NXentry/intensity</span></code> and set the required
+<code class="docutils literal notranslate"><span class="pre">&#64;provenance</span></code> attribute. For transmission absorbance, calculate <span class="math notranslate nohighlight">\(-\ln(I/I_0)\)</span>
+from the measured transmitted and incident intensities. In this example, set
+<code class="docutils literal notranslate"><span class="pre">&#64;provenance</span></code> to <code class="docutils literal notranslate"><span class="pre">measured</span></code> and the recommended <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> to <code class="docutils literal notranslate"><span class="pre">absorbance</span></code>.
+You can describe corrections and other processing steps in <code class="docutils literal notranslate"><span class="pre">processing</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">NXdata</span></code>, link <code class="docutils literal notranslate"><span class="pre">energy</span></code> and <code class="docutils literal notranslate"><span class="pre">intensity</span></code> to the corresponding entry fields.
+Replace the legacy <code class="docutils literal notranslate"><span class="pre">absorbed_beam</span></code> plot signal by setting <code class="docutils literal notranslate"><span class="pre">&#64;signal</span></code> to
+<code class="docutils literal notranslate"><span class="pre">intensity</span></code>. For a single spectrum, set <code class="docutils literal notranslate"><span class="pre">&#64;axes</span></code> to <code class="docutils literal notranslate"><span class="pre">energy</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&#64;energy_indices</span></code> to 0.</p></li>
+</ol>
+</section>
 <section id="base-classes">
 <span id="cc-xas-base-classes"></span><h2>Base Classes<a class="headerlink" href="#base-classes" title="Link to this heading">¶</a></h2>
 <dl class="simple">
@@ -114,6 +143,7 @@ ejected with a kinetic energy characteristic of the element.</p>
 <li><a class="reference internal" href="#">3.3.3.6. X-ray Absorption Spectroscopy</a><ul>
 <li><a class="reference internal" href="#introduction">Introduction</a></li>
 <li><a class="reference internal" href="#application-definitions">Application Definitions</a></li>
+<li><a class="reference internal" href="#migrating-from-the-legacy-nxxas-definition">Migrating from the legacy NXxas definition</a></li>
 <li><a class="reference internal" href="#base-classes">Base Classes</a></li>
 </ul>
 </li>

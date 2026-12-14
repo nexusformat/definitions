@@ -36,6 +36,37 @@ Application Definitions
     X-ray absorption measured in transmission, where the absorption coefficient follows the
     Beer-Lambert law :math:`\mu(E)\,t = -\ln(I/I_0)`.
 
+.. _CC-Xas-Migration:
+
+Migrating from the legacy NXxas definition
+###########################################
+
+The previous :ref:`NXxas` definition described raw detector signals. The revised definition
+requires an absorption spectrum. You can keep the original measurements in the file, but
+you may need additional metadata and processing to produce a valid entry.
+
+#. Choose the definition that matches the acquisition mode. If ``NXdata/mode`` was
+   ``Transmission``, set ``NXentry/definition`` to ``NXxas_trans``. Use ``NXxas`` when
+   no technique-specific definition applies.
+#. Keep the sample name in ``NXsample/name``. Add ``element/symbol`` and ``edge/name``
+   directly under the entry to identify the absorbing element and edge.
+#. Store the energy axis at ``NXentry/energy`` and specify the units. If
+   ``NXinstrument/monochromator/energy`` already contains this axis, you can link to
+   that dataset without copying it.
+#. Use ``NXinstrument/i0/data`` for the incident beam previously recorded in
+   ``NXinstrument/incoming_beam/data``. Check which signal was recorded in
+   ``NXinstrument/absorbed_beam/data``. For a transmitted beam, use
+   ``NXinstrument/itrans/data``. You can retain ``NXmonitor`` for counting information.
+#. Store the absorption spectrum at ``NXentry/intensity`` and set the required
+   ``@provenance`` attribute. For transmission absorbance, calculate :math:`-\ln(I/I_0)`
+   from the measured transmitted and incident intensities. In this example, set
+   ``@provenance`` to ``measured`` and the recommended ``@type`` to ``absorbance``.
+   You can describe corrections and other processing steps in ``processing``.
+#. In ``NXdata``, link ``energy`` and ``intensity`` to the corresponding entry fields.
+   Replace the legacy ``absorbed_beam`` plot signal by setting ``@signal`` to
+   ``intensity``. For a single spectrum, set ``@axes`` to ``energy`` and
+   ``@energy_indices`` to 0.
+
 .. _CC-Xas-Base-Classes:
 
 Base Classes
