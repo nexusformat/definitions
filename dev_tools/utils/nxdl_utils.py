@@ -199,13 +199,11 @@ def get_nx_namefit(
     if " " in hdf_name or hdf_name.startswith(".") or hdf_name.endswith("."):
         return -1
 
-    uppercase_parts = re.findall(r"[A-Z]+(?:_[A-Z]+)*", name)
-
-    regex_name = name
-    uppercase_count = 0
-    for up in uppercase_parts:
-        uppercase_count += len(up)
-        regex_name = regex_name.replace(up, path_regex)
+    # In a partial name, only the capital letters are substitutable
+    uppercase_regex = r"[A-Z]+" if name_partial else r"[A-Z]+(?:_[A-Z]+)*"
+    uppercase_parts = re.findall(uppercase_regex, name)
+    uppercase_count = sum(map(len, uppercase_parts))
+    regex_name = re.sub(uppercase_regex, path_regex, name)
 
     name_match = re.search(rf"^{regex_name}$", hdf_name)
     if name_match is None:

@@ -180,6 +180,9 @@ def _assert_inherited_nodes(
         (".test", "TEST", "specified", False),
         (".test", "TEST", "any", False),
         (".test", "TEST", "partial", False),
+        ("a_b", "X_Y", "partial", True),
+        ("test", "X_Y", "partial", False),
+        ("b_ya", "B_yA", "partial", True),
     ],
 )
 def test_namefitting(hdf_name, concept_name, name_type, should_fit):
