@@ -148,22 +148,8 @@ Names (groups, fields, links, and attributes)
 =============================================
 
 Name of the item.
-Since ``name`` needs to be restricted to valid
-program variable names,
-no "``-``" characters can be allowed.
-Name must satisfy both 
-:index:`HDF <rules; HDF>` and :index:`XML <rules; XML>`
-:index:`naming <rules; naming>`.
-
-.. code-block:: text
-    :linenos:
-
-	NameStartChar ::=  _ | a..z | A..Z
-	NameChar      ::=  NameStartChar | 0..9
-	Name          ::=  NameStartChar (NameChar)*
-	
-	Or, as a regular expression:    [_a-zA-Z][_a-zA-Z0-9]*
-	equivalent regular expression:  [_a-zA-Z][\w_]*
+See the :index:`rules <rules; naming>` for
+:ref:`allowed names <validItemName>`.
 
 :index:`Attributes <! attribute>`,
 identified with a leading "at" symbol (``@``)

@@ -513,7 +513,7 @@ upon names of groups, subject to them matching regular expression for NeXus
 name attributes (see the :ref:`regular expression
 pattern for NXDL group and field names <RegExpName>`
 in the :ref:`Design-Naming` section).
-Note the length limit of 63 characters imposed by HDF5.
+The length should be limited to no more than 63 characters.
 Please use sensible, descriptive names and separate
 multi worded names with underscores.
 
