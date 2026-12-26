@@ -415,7 +415,7 @@ integer          ``NX_INT(8|16|32|64)``
 floating-point   ``NX_FLOAT(32|64)``
 array            ``(\\[0-9\\])?``
 valid item name  ``^[a-zA-Z0-9_]([a-zA-Z0-9_.]*[a-zA-Z0-9_])?$``
-valid class name ``^NX[A-Za-z0-9_]*$``
+valid class name ``^NX[a-zA-Z0-9_]+$``
 ================ ============================
 
 NeXus supports numeric data as either integer or floating-point
